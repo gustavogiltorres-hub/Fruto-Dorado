@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Fruto Dorado</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #000 0%, #1c1c1c 100%);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 40px 20px 20px;
+    }
+    header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      object-fit: cover;
+      box-shadow: 0 0 10px #d4af37;
+    }
+    header h1 {
+      color: #d4af37;
+      font-size: 28px;
+      margin-top: 15px;
+      letter-spacing: 1px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      text-align: left;
+    }
+    label { display: block; margin-top: 10px; }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #111;
+      color: #fff;
+      font-size: 15px;
+    }
+    button {
+      background: #d4af37;
+      color: #000;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #f5d66e; }
+    .result {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .success { background: #0b3; color: #fff; }
+    .failed { background: #b00; color: #fff; }
+    .pending { background: #bb9900; color: #fff; }
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 14px;
+      color: #aaa;
+      border-top: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Fruto Dorado Logo">
+    <h1>Fruto Dorado</h1>
+  </header>
+
+  <main>
+    <div class="card">
+      <strong>Seleccionar método de pago</strong>
+      <div style="margin-top:15px; display:flex; gap:10px;">
+        <button onclick="showCard()">💳 Tarjeta</button>
+        <button onclick="showWallet()">📱 Yape / Plin</button>
+      </div>
+    </div>
+    <div id="formArea"></div>
+  </main>
+
+  <footer>
+    © 2025 Fruto Dorado. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    const formArea = document.getElementById('formArea');
+
+    function showCard() {
+      formArea.innerHTML = `
+        <div class="card">
+          <h3>Pago con Tarjeta</h3>
+          <label>Número de tarjeta</label>
+          <input id="cardNumber" placeholder="4242 4242 4242 4242">
+          <label>Expiración (MM/AA)</label>
+          <input id="exp" placeholder="12/28">
+          <label>CVC</label>
+          <input id="cvc" placeholder="123">
+          <button onclick="processCard()">Pagar</button>
+          <div id="result"></div>
+        </div>`;
+    }
+
+    function processCard() {
+      const num = document.getElementById('cardNumber').value.replace(/\s+/g,'');
+      let result = document.getElementById('result');
+      let status = 'failed';
+      if (num === '4242424242424242') status = 'success';
+      else if (num === '4000000000009995') status = 'pending';
+      result.innerHTML = statusMessage(status);
+    }
+
+    function showWallet() {
+      formArea.innerHTML = `
+        <div class="card">
+          <h3>Pago con Billetera (Yape / Plin)</h3>
+          <label>Tipo de billetera</label>
+          <select id="walletType">
+            <option value="yape">Yape</option>
+            <option value="plin">Plin</option>
+          </select>
+          <label>Número de teléfono</label>
+          <input id="walletPhone" placeholder="+51987654321">
+          <button onclick="processWallet()">Pagar</button>
+          <div id="result"></div>
+        </div>`;
+    }
+
+    function processWallet() {
+      const num = document.getElementById('walletPhone').value.trim();
+      const last = num.slice(-3);
+      let status = 'failed';
+      if (last === '000') status = 'success';
+      else if (last === '999') status = 'pending';
+      document.getElementById('result').innerHTML = statusMessage(status);
+    }
+
+    function statusMessage(s) {
+      if (s === 'success')
+        return '<div class="result success">✅ Pago exitoso</div>';
+      if (s === 'pending')
+        return '<div class="result pending">⏳ Pago pendiente</div>';
+      return '<div class="result failed">❌ Pago fallido</div>';
+    }
+  </script>
+</body>
+</html>
